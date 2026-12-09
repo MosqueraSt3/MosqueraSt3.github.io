@@ -13,10 +13,10 @@ npm run build
 
 ## Where things live
 
-- `src/i18n/content.ts`: every text in both languages, links and the tech stack. Section labels are numbered (`01 / About` … `07 / Contact`); renumber both languages if you add or remove a section.
+- `src/i18n/content.ts`: every text in both languages, links and the tech stack. Section numbers (`01 / About` …) are computed in `Home.astro` from the sections shown; labels in `content.ts` hold only the name.
 - `src/data/projects.ts`: portfolio projects (see below).
 - `src/components/Home.astro`: page layout and most styles.
-- `src/components/Portfolio.astro`: portfolio section (cards and the empty state).
+- `src/components/Portfolio.astro`: portfolio section. It is hidden (with its nav link) while `projects` is empty.
 - `src/components/HeroScene.astro`: three.js particle wave behind the hero. It reads `--accent` and `--accent-2` at runtime.
 - `src/styles/global.css`: theme colors (`--accent`, `--accent-2`) and global styles.
 

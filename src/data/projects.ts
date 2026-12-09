@@ -6,7 +6,7 @@
  * and a Spanish version. See CLAUDE.md → "Adding a portfolio project", or run the
  * `/add-project` skill in Claude Code.
  *
- * While the list is empty, the section shows a "projects coming soon" placeholder.
+ * While the list is empty, the section and its nav link are hidden. The first project makes them appear.
  */
 
 export type ProjectStatus = 'live' | 'in-progress' | 'archived';

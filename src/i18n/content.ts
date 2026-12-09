@@ -31,7 +31,7 @@ const content = {
       status: 'Now: BI Consultant at Capgemini',
     },
     about: {
-      label: '01 / About',
+      label: 'About',
       title: 'From full-stack to data, with AI in the loop',
       body: [
         'I started as a full-stack JavaScript developer: React, Vue and Angular on the front, Node.js and Express on the back, SQL and NoSQL underneath. That foundation still shapes how I work: I care about maintainable code, clear interfaces and shipping on time.',
@@ -40,7 +40,7 @@ const content = {
       ],
     },
     impact: {
-      label: '02 / Impact',
+      label: 'Impact',
       title: 'Generative AI in operations, measured',
       metrics: [
         { value: '454+', unit: 'h', label: 'work hours saved with AI-assisted AMS processes' },
@@ -57,7 +57,7 @@ const content = {
       note: 'Top performer at Capgemini two years in a row.',
     },
     experience: {
-      label: '03 / Experience',
+      label: 'Experience',
       title: 'Where I have worked',
       present: 'Present',
       earlierTitle: 'Earlier',
@@ -104,7 +104,7 @@ const content = {
       ],
     },
     portfolio: {
-      label: '04 / Portfolio',
+      label: 'Portfolio',
       title: 'Things I have built',
       intro: 'Side projects and experiments in data, BI, AI and web development.',
       status: { live: 'Live', 'in-progress': 'In progress', archived: 'Archived' },
@@ -117,12 +117,12 @@ const content = {
       },
     },
     stack: {
-      label: '05 / Stack',
+      label: 'Stack',
       title: 'Tools I work with',
       groups: { current: 'Current role', data: 'Data & BI', software: 'Software', cloudAi: 'Cloud & AI' },
     },
     education: {
-      label: '06 / Education',
+      label: 'Education',
       title: 'Education & certifications',
       education: [
         { title: 'Specialization in AI Applied to Data Analytics', org: 'Corporación Universitaria de Asturias', tag: 'In progress' },
@@ -137,7 +137,7 @@ const content = {
       ],
     },
     contact: {
-      label: '07 / Contact',
+      label: 'Contact',
       title: "Let's build something useful",
       body: 'Open to opportunities and collaborations in data engineering, business intelligence, backend development and applied AI.',
       copy: 'Copy email',
@@ -163,7 +163,7 @@ const content = {
       status: 'Ahora: Consultor BI en Capgemini',
     },
     about: {
-      label: '01 / Perfil',
+      label: 'Perfil',
       title: 'Del full-stack a los datos, con IA en el proceso',
       body: [
         'Empecé como desarrollador full-stack en JavaScript: React, Vue y Angular en el frontend, Node.js y Express en el backend, bases de datos SQL y NoSQL. Esa base sigue definiendo cómo trabajo: código mantenible, interfaces claras y entregas a tiempo.',
@@ -172,7 +172,7 @@ const content = {
       ],
     },
     impact: {
-      label: '02 / Impacto',
+      label: 'Impacto',
       title: 'IA generativa en la operación, medida',
       metrics: [
         { value: '454+', unit: 'h', label: 'horas de trabajo ahorradas con procesos AMS asistidos por IA' },
@@ -189,7 +189,7 @@ const content = {
       note: 'Top performer en Capgemini dos años consecutivos.',
     },
     experience: {
-      label: '03 / Experiencia',
+      label: 'Experiencia',
       title: 'Dónde he trabajado',
       present: 'Actual',
       earlierTitle: 'Antes',
@@ -236,7 +236,7 @@ const content = {
       ],
     },
     portfolio: {
-      label: '04 / Portafolio',
+      label: 'Portafolio',
       title: 'Cosas que he construido',
       intro: 'Proyectos personales y experimentos en datos, BI, IA y desarrollo web.',
       status: { live: 'Publicado', 'in-progress': 'En desarrollo', archived: 'Archivado' },
@@ -249,12 +249,12 @@ const content = {
       },
     },
     stack: {
-      label: '05 / Stack',
+      label: 'Stack',
       title: 'Herramientas con las que trabajo',
       groups: { current: 'Rol actual', data: 'Datos y BI', software: 'Software', cloudAi: 'Cloud e IA' },
     },
     education: {
-      label: '06 / Formación',
+      label: 'Formación',
       title: 'Formación y certificaciones',
       education: [
         { title: 'Especialización en IA Aplicada a la Analítica de Datos', org: 'Corporación Universitaria de Asturias', tag: 'En curso' },
@@ -269,7 +269,7 @@ const content = {
       ],
     },
     contact: {
-      label: '07 / Contacto',
+      label: 'Contacto',
       title: 'Construyamos algo útil',
       body: 'Abierto a oportunidades y colaboraciones en ingeniería de datos, inteligencia de negocios, desarrollo backend e IA aplicada.',
       copy: 'Copiar correo',

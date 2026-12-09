@@ -4,8 +4,10 @@ import { sortedProjects } from '../data/projects';
 
 interface Props {
   lang: Lang;
+  /** Section number shown in the label, e.g. "04". */
+  number: string;
 }
-const { lang } = Astro.props;
+const { lang, number } = Astro.props;
 const c = t(lang).portfolio;
 const list = sortedProjects();
 const linkOrder = ['demo', 'repo', 'post'] as const;
@@ -13,7 +15,7 @@ const linkOrder = ['demo', 'repo', 'post'] as const;
 
 <section id="portfolio" class="section wrap">
   <div class="section-head">
-    <p class="label mono">{c.label}</p>
+    <p class="label mono">{number} / {c.label}</p>
     <h2>{c.title}</h2>
     <p class="intro">{c.intro}</p>
   </div>

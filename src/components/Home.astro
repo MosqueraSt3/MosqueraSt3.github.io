@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeroScene from './HeroScene.astro';
 import Portfolio from './Portfolio.astro';
+import { projects } from '../data/projects';
 import { t, links, stack, type Lang } from '../i18n/content';
 
 interface Props {
@@ -11,7 +12,10 @@ const { lang } = Astro.props;
 const c = t(lang);
 const otherHref = lang === 'en' ? '/es/' : '/';
 const otherLang = lang === 'en' ? 'es' : 'en';
-const sections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
+const allSections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
+// The portfolio shows up only once there is at least one project; section numbers follow what is shown.
+const sections = allSections.filter((s) => s !== 'portfolio' || projects.length > 0);
+const num = (s: (typeof allSections)[number]) => String(sections.indexOf(s) + 1).padStart(2, '0');
 const groups = ['current', 'data', 'software', 'cloudAi'] as const;
 
 // A job is either a single role or a company with several roles (a promotion path).
@@ -65,7 +69,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- ABOUT -->
     <section id="about" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.about.label}</p>
+        <p class="label mono">{num('about')} / {c.about.label}</p>
         <h2>{c.about.title}</h2>
       </div>
       <div class="prose">
@@ -76,7 +80,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- IMPACT -->
     <section id="impact" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.impact.label}</p>
+        <p class="label mono">{num('impact')} / {c.impact.label}</p>
         <h2>{c.impact.title}</h2>
       </div>
       <div class="metrics">
@@ -108,7 +112,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- EXPERIENCE -->
     <section id="experience" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.experience.label}</p>
+        <p class="label mono">{num('experience')} / {c.experience.label}</p>
         <h2>{c.experience.title}</h2>
       </div>
       <ol class="timeline">
@@ -159,12 +163,12 @@ const jobs = c.experience.jobs.map((j) => {
     </section>
 
     <!-- PORTFOLIO (projects live in src/data/projects.ts) -->
-    <Portfolio lang={lang} />
+    {sections.includes('portfolio') && <Portfolio lang={lang} number={num('portfolio')} />}
 
     <!-- STACK -->
     <section id="stack" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.stack.label}</p>
+        <p class="label mono">{num('stack')} / {c.stack.label}</p>
         <h2>{c.stack.title}</h2>
       </div>
       <div class="stack-grid">
@@ -184,7 +188,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- EDUCATION -->
     <section id="education" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.education.label}</p>
+        <p class="label mono">{num('education')} / {c.education.label}</p>
         <h2>{c.education.title}</h2>
       </div>
       <div class="edu-grid">
@@ -216,7 +220,7 @@ const jobs = c.experience.jobs.map((j) => {
 
     <!-- CONTACT -->
     <section id="contact" class="section wrap contact">
-      <p class="label mono">{c.contact.label}</p>
+      <p class="label mono">{num('contact')} / {c.contact.label}</p>
       <h2>{c.contact.title}</h2>
       <p class="lead">{c.contact.body}</p>
       <div class="contact-row">
