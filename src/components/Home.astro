@@ -60,7 +60,8 @@ const jobs = c.experience.jobs.map((j) => {
       <p class="lead">{c.hero.lead}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">{c.hero.ctaPrimary}</a>
-        <a class="btn btn-ghost" href="#experience">{c.hero.ctaSecondary}</a>
+        <a class="btn btn-ghost" href={links.cvData} download>{c.hero.ctaSecondary} ↓</a>
+        <a class="cv-alt" href={links.cvDev} download>{c.hero.cvAlt} ↓</a>
       </div>
       <div class="hero-meta">
         <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
@@ -238,7 +239,10 @@ const jobs = c.experience.jobs.map((j) => {
       <div class="socials">
         <a class="btn btn-primary" href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href={links.cvData} download>{c.contact.cv.data} ↓</a>
+        <a class="btn btn-ghost" href={links.cvDev} download>{c.contact.cv.dev} ↓</a>
       </div>
+      <p class="cv-note mono">{c.contact.cv.note}</p>
     </section>
   </main>
 
@@ -402,6 +406,22 @@ const jobs = c.experience.jobs.map((j) => {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 40px;
+  }
+  .hero-actions {
+    align-items: center;
+  }
+  .cv-alt {
+    font-size: 14px;
+    color: var(--muted);
+    text-underline-offset: 3px;
+  }
+  .cv-alt:hover {
+    color: var(--text);
+  }
+  .cv-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--muted);
   }
   .btn {
     display: inline-flex;
@@ -788,6 +808,7 @@ const jobs = c.experience.jobs.map((j) => {
   }
   .socials {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
   }
