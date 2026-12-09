@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import HeroScene from './HeroScene.astro';
 import Portfolio from './Portfolio.astro';
+import { projects } from '../data/projects';
 import { t, links, stack, type Lang } from '../i18n/content';
 
 interface Props {
@@ -11,7 +12,10 @@ const { lang } = Astro.props;
 const c = t(lang);
 const otherHref = lang === 'en' ? '/es/' : '/';
 const otherLang = lang === 'en' ? 'es' : 'en';
-const sections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
+const allSections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
+// The portfolio shows up only once there is at least one project; section numbers follow what is shown.
+const sections = allSections.filter((s) => s !== 'portfolio' || projects.length > 0);
+const num = (s: (typeof allSections)[number]) => String(sections.indexOf(s) + 1).padStart(2, '0');
 const groups = ['current', 'data', 'software', 'cloudAi'] as const;
 
 // A job is either a single role or a company with several roles (a promotion path).
@@ -56,16 +60,22 @@ const jobs = c.experience.jobs.map((j) => {
       <p class="lead">{c.hero.lead}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">{c.hero.ctaPrimary}</a>
-        <a class="btn btn-ghost" href="#experience">{c.hero.ctaSecondary}</a>
+        <a class="btn btn-ghost" href={links.cvData} download>{c.hero.ctaSecondary} ↓</a>
+        <a class="cv-alt" href={links.cvDev} download>{c.hero.cvAlt} ↓</a>
       </div>
-      <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
+      <div class="hero-meta">
+        <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
+        <ul class="facts mono">
+          {c.hero.facts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
     </section>
     </div>
 
     <!-- ABOUT -->
     <section id="about" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.about.label}</p>
+        <p class="label mono">{num('about')} / {c.about.label}</p>
         <h2>{c.about.title}</h2>
       </div>
       <div class="prose">
@@ -76,7 +86,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- IMPACT -->
     <section id="impact" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.impact.label}</p>
+        <p class="label mono">{num('impact')} / {c.impact.label}</p>
         <h2>{c.impact.title}</h2>
       </div>
       <div class="metrics">
@@ -102,13 +112,14 @@ const jobs = c.experience.jobs.map((j) => {
           ))
         }
       </div>
+      <p class="method">{c.impact.method}</p>
       <p class="note mono">★ {c.impact.note}</p>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.experience.label}</p>
+        <p class="label mono">{num('experience')} / {c.experience.label}</p>
         <h2>{c.experience.title}</h2>
       </div>
       <ol class="timeline">
@@ -159,12 +170,12 @@ const jobs = c.experience.jobs.map((j) => {
     </section>
 
     <!-- PORTFOLIO (projects live in src/data/projects.ts) -->
-    <Portfolio lang={lang} />
+    {sections.includes('portfolio') && <Portfolio lang={lang} number={num('portfolio')} />}
 
     <!-- STACK -->
     <section id="stack" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.stack.label}</p>
+        <p class="label mono">{num('stack')} / {c.stack.label}</p>
         <h2>{c.stack.title}</h2>
       </div>
       <div class="stack-grid">
@@ -184,7 +195,7 @@ const jobs = c.experience.jobs.map((j) => {
     <!-- EDUCATION -->
     <section id="education" class="section wrap">
       <div class="section-head">
-        <p class="label mono">{c.education.label}</p>
+        <p class="label mono">{num('education')} / {c.education.label}</p>
         <h2>{c.education.title}</h2>
       </div>
       <div class="edu-grid">
@@ -216,7 +227,7 @@ const jobs = c.experience.jobs.map((j) => {
 
     <!-- CONTACT -->
     <section id="contact" class="section wrap contact">
-      <p class="label mono">{c.contact.label}</p>
+      <p class="label mono">{num('contact')} / {c.contact.label}</p>
       <h2>{c.contact.title}</h2>
       <p class="lead">{c.contact.body}</p>
       <div class="contact-row">
@@ -228,7 +239,10 @@ const jobs = c.experience.jobs.map((j) => {
       <div class="socials">
         <a class="btn btn-primary" href={links.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href={links.github} target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href={links.cvData} download>{c.contact.cv.data} ↓</a>
+        <a class="btn btn-ghost" href={links.cvDev} download>{c.contact.cv.dev} ↓</a>
       </div>
+      <p class="cv-note mono">{c.contact.cv.note}</p>
     </section>
   </main>
 
@@ -393,6 +407,22 @@ const jobs = c.experience.jobs.map((j) => {
     gap: 12px;
     margin-top: 40px;
   }
+  .hero-actions {
+    align-items: center;
+  }
+  .cv-alt {
+    font-size: 14px;
+    color: var(--muted);
+    text-underline-offset: 3px;
+  }
+  .cv-alt:hover {
+    color: var(--text);
+  }
+  .cv-note {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
   .btn {
     display: inline-flex;
     align-items: center;
@@ -419,11 +449,39 @@ const jobs = c.experience.jobs.map((j) => {
   .btn-ghost:hover {
     border-color: var(--muted);
   }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 48px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .facts li + li::before {
+    content: '·';
+    margin-right: 18px;
+    color: var(--line);
+  }
+  .method {
+    margin: 16px 0 0;
+    max-width: 760px;
+    font-size: 14px;
+    color: var(--muted);
+  }
   .status {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-top: 48px;
+    margin: 0;
     padding: 8px 14px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -750,6 +808,7 @@ const jobs = c.experience.jobs.map((j) => {
   }
   .socials {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 28px;
   }

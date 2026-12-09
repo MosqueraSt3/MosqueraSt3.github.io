@@ -17,6 +17,7 @@ const site = Astro.site!;
 const enUrl = new URL('/', site).href;
 const esUrl = new URL('/es/', site).href;
 const canonical = lang === 'en' ? enUrl : esUrl;
+const ogImage = new URL('/og.png', site).href;
 ---
 
 <!doctype html>
@@ -37,7 +38,12 @@ const canonical = lang === 'en' ? enUrl : esUrl;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CO'} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Steven Mosquera — Data Engineer · Full-stack developer. Software that ships. Data that answers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <slot />
