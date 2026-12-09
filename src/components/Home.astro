@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroScene from './HeroScene.astro';
 import { t, links, stack, type Lang } from '../i18n/content';
 
 interface Props {
@@ -32,6 +33,8 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
 
   <main>
     <!-- HERO -->
+    <div class="hero-shell">
+    <HeroScene />
     <section class="hero wrap">
       <p class="kicker mono">{c.hero.kicker}</p>
       <h1>
@@ -45,6 +48,7 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
       </div>
       <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
     </section>
+    </div>
 
     <!-- ABOUT -->
     <section id="about" class="section wrap">
@@ -295,7 +299,26 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
   }
 
   /* Hero */
+  .hero-shell {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: min(calc(100svh - 64px), 920px);
+  }
+  /* Darkens the wave behind the text so the copy stays readable */
+  .hero-shell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 62% 70% at 22% 52%, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 55%, transparent 80%);
+  }
   .hero {
+    position: relative;
+    z-index: 2;
     padding: 120px 0 96px;
   }
   .kicker,
