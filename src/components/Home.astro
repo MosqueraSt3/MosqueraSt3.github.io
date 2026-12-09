@@ -62,7 +62,12 @@ const jobs = c.experience.jobs.map((j) => {
         <a class="btn btn-primary" href="#contact">{c.hero.ctaPrimary}</a>
         <a class="btn btn-ghost" href="#experience">{c.hero.ctaSecondary}</a>
       </div>
-      <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
+      <div class="hero-meta">
+        <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
+        <ul class="facts mono">
+          {c.hero.facts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
     </section>
     </div>
 
@@ -106,6 +111,7 @@ const jobs = c.experience.jobs.map((j) => {
           ))
         }
       </div>
+      <p class="method">{c.impact.method}</p>
       <p class="note mono">★ {c.impact.note}</p>
     </section>
 
@@ -423,11 +429,39 @@ const jobs = c.experience.jobs.map((j) => {
   .btn-ghost:hover {
     border-color: var(--muted);
   }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 48px;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .facts li + li::before {
+    content: '·';
+    margin-right: 18px;
+    color: var(--line);
+  }
+  .method {
+    margin: 16px 0 0;
+    max-width: 760px;
+    font-size: 14px;
+    color: var(--muted);
+  }
   .status {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    margin-top: 48px;
+    margin: 0;
     padding: 8px 14px;
     border: 1px solid var(--line);
     border-radius: 999px;

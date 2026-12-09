@@ -16,19 +16,20 @@ export const stack = {
 const content = {
   en: {
     meta: {
-      title: 'Steven Mosquera — Software Developer · Data & BI',
+      title: 'Steven Mosquera — Data Engineer · Full-stack Developer',
       description:
-        'Systems Engineer and software developer with 5+ years of experience. Data engineering, business intelligence and applied AI at enterprise scale. Based in Colombia.',
+        'Data Engineer and full-stack developer with 5+ years of experience: Snowflake, Databricks, Airflow and AWS pipelines, BI and applied AI. Based in Colombia, open to remote work or relocation.',
     },
     nav: { about: 'About', impact: 'Impact', experience: 'Experience', portfolio: 'Portfolio', stack: 'Stack', education: 'Education', contact: 'Contact' },
     hero: {
-      kicker: 'Systems Engineer · Ibagué, Colombia',
+      kicker: 'Data Engineer · Full-stack developer · Colombia',
       title: ['Software that ships.', 'Data that answers.'],
       lead:
-        "I'm Steven Mosquera, a software developer with 5+ years of experience building web apps and backend services, now working on data engineering, business intelligence and applied AI for multinational clients across Latin America.",
+        "I'm Steven Mosquera, a Data Engineer with 5+ years of experience. I build and run data pipelines and BI for multinational clients across Latin America, and I still ship full-stack code, working hand in hand with AI to deliver faster.",
       ctaPrimary: 'Get in touch',
       ctaSecondary: 'View experience',
       status: 'Now: BI Consultant at Capgemini',
+      facts: ['Remote or relocation', 'English B1+ · C1 in progress', 'UTC−5'],
     },
     about: {
       label: 'About',
@@ -36,21 +37,22 @@ const content = {
       body: [
         'I started as a full-stack JavaScript developer: React, Vue and Angular on the front, Node.js and Express on the back, SQL and NoSQL underneath. That foundation still shapes how I work: I care about maintainable code, clear interfaces and shipping on time.',
         'At Capgemini I moved into Application Management Services for large clients, where production data pipelines, daily batch processes and incident response became my day-to-day. There I found my favorite problem: making operations faster with automation and AI, and proving it with numbers.',
-        "Today I'm a BI Consultant on the analytics platform of a large retail client, supporting the data and reporting stack that business teams and senior leadership rely on.",
+        "Today I'm a BI Consultant on the analytics platform of a large retail client, supporting the data and reporting stack that business teams and senior leadership rely on. I still write application code every week: AI is my pair programmer, and it lets me move between pipelines, APIs and front ends without losing speed.",
       ],
     },
     impact: {
       label: 'Impact',
       title: 'Generative AI in operations, measured',
       metrics: [
-        { value: '454+', unit: 'h', label: 'work hours saved with AI-assisted AMS processes' },
-        { value: '~50', unit: '%', label: 'gain in operational efficiency' },
-        { value: '103→19.5', unit: 'h', label: 'average time per ticket' },
-        { value: '100+', unit: 'apps', label: 'covered by the agentic RAG in progress' },
+        { value: '454+', unit: 'h', label: 'saved in 2026 across a 20-person AMS team' },
+        { value: '~50', unit: '%', label: 'efficiency gain on AI-assisted tickets' },
+        { value: '103→19.5', unit: 'h', label: 'average time per ticket in 2026' },
+        { value: '14', unit: 'countries', label: 'served by the daily Snowflake pipelines I run' },
       ],
+      method: 'How it was measured: real hours logged on AI-assisted tickets in 2026, compared with the estimated hours for the same work without AI.',
       items: [
         { title: 'MCP server for documentation', body: 'Connected to Confluence to automate the documentation work of the whole team.' },
-        { title: 'Agentic RAG', body: 'Speeds up onboarding and automates incident handling across more than 100 applications.' },
+        { title: 'Agentic RAG (in progress)', body: 'Speeds up onboarding and automates incident handling across more than 100 applications.' },
         { title: 'Faster Snowflake ETLs', body: 'Optimized Python ETL processes with parallel execution for daily batch loads.' },
         { title: 'Enterprise SSO', body: 'Integrated Single Sign-On with Azure Active Directory for corporate applications.' },
       ],
@@ -60,8 +62,8 @@ const content = {
       label: 'Experience',
       title: 'Where I have worked',
       present: 'Present',
-      earlierTitle: 'Earlier',
-      earlier: 'Boardgent, CentrumTransgenia, IBACREA, Ucamme, BePet and SEAPTO (2020 – 2022): web development across startups and agencies.',
+      earlierTitle: 'Freelance & contract',
+      earlier: 'Web and full-stack projects for clients in Canada, the United States, Mexico and Colombia: Boardgent, CentrumTransgenia, IBACREA, Ucamme and BePet. Started with a SENA practicum at SEAPTO building internal tools.',
       jobs: [
         {
           company: 'Capgemini',
@@ -91,8 +93,8 @@ const content = {
           role: 'Software Developer',
           period: ['Dec 2023', 'Apr 2024'],
           points: [
-            'Designed and built custom applications end to end, from architecture to deployment.',
-            'Developed real-time features with WebSockets for critical platforms.',
+            'Built a real-time Q&A application end to end: database design, infrastructure, server, client and deployment.',
+            'Implemented its real-time features with WebSockets on a production platform.',
           ],
         },
         {
@@ -139,7 +141,7 @@ const content = {
     contact: {
       label: 'Contact',
       title: "Let's build something useful",
-      body: 'Open to opportunities and collaborations in data engineering, business intelligence, backend development and applied AI.',
+      body: 'Looking for Data Engineer roles, remote or with relocation, and open to full-stack work. English B1+ (C1 in progress), based in Colombia (UTC−5).',
       copy: 'Copy email',
       copied: 'Copied!',
     },
@@ -148,19 +150,20 @@ const content = {
   },
   es: {
     meta: {
-      title: 'Steven Mosquera — Desarrollador de Software · Datos y BI',
+      title: 'Steven Mosquera — Data Engineer · Desarrollador Full-stack',
       description:
-        'Ingeniero de Sistemas y desarrollador de software con más de 5 años de experiencia. Ingeniería de datos, inteligencia de negocios e IA aplicada a escala empresarial. Colombia.',
+        'Data Engineer y desarrollador full-stack con más de 5 años de experiencia: pipelines en Snowflake, Databricks, Airflow y AWS, BI e IA aplicada. En Colombia, abierto a trabajo remoto o reubicación.',
     },
     nav: { about: 'Perfil', impact: 'Impacto', experience: 'Experiencia', portfolio: 'Portafolio', stack: 'Stack', education: 'Formación', contact: 'Contacto' },
     hero: {
-      kicker: 'Ingeniero de Sistemas · Ibagué, Colombia',
+      kicker: 'Data Engineer · Desarrollador full-stack · Colombia',
       title: ['Software que funciona.', 'Datos que responden.'],
       lead:
-        'Soy Steven Mosquera, desarrollador de software con más de 5 años de experiencia construyendo aplicaciones web y servicios backend. Hoy trabajo en ingeniería de datos, inteligencia de negocios e IA aplicada para clientes multinacionales en Latinoamérica.',
+        'Soy Steven Mosquera, Data Engineer con más de 5 años de experiencia. Construyo y opero pipelines de datos y BI para clientes multinacionales en Latinoamérica, y sigo desarrollando full-stack de la mano de la IA para entregar más rápido.',
       ctaPrimary: 'Contáctame',
       ctaSecondary: 'Ver experiencia',
       status: 'Ahora: Consultor BI en Capgemini',
+      facts: ['Remoto o reubicación', 'Inglés B1+ · cursando C1', 'UTC−5'],
     },
     about: {
       label: 'Perfil',
@@ -168,21 +171,22 @@ const content = {
       body: [
         'Empecé como desarrollador full-stack en JavaScript: React, Vue y Angular en el frontend, Node.js y Express en el backend, bases de datos SQL y NoSQL. Esa base sigue definiendo cómo trabajo: código mantenible, interfaces claras y entregas a tiempo.',
         'En Capgemini pasé a servicios de gestión de aplicaciones (AMS) para clientes grandes, donde los pipelines de datos en producción, los procesos batch diarios y la atención de incidentes se volvieron mi día a día. Ahí encontré mi problema favorito: hacer la operación más rápida con automatización e IA, y demostrarlo con números.',
-        'Hoy soy Consultor BI en la plataforma analítica de un cliente grande de retail, dando soporte al stack de datos y reportes del que dependen las áreas de negocio y la alta dirección.',
+        'Hoy soy Consultor BI en la plataforma analítica de un cliente grande de retail, dando soporte al stack de datos y reportes del que dependen las áreas de negocio y la alta dirección. Sigo escribiendo código de aplicación cada semana: la IA es mi compañera de programación y me permite pasar de pipelines a APIs y frontends sin perder velocidad.',
       ],
     },
     impact: {
       label: 'Impacto',
       title: 'IA generativa en la operación, medida',
       metrics: [
-        { value: '454+', unit: 'h', label: 'horas de trabajo ahorradas con procesos AMS asistidos por IA' },
-        { value: '~50', unit: '%', label: 'de mejora en eficiencia operativa' },
-        { value: '103→19.5', unit: 'h', label: 'tiempo promedio por ticket' },
-        { value: '100+', unit: 'apps', label: 'cubiertas por el RAG agéntico en desarrollo' },
+        { value: '454+', unit: 'h', label: 'ahorradas en 2026 en un equipo AMS de 20 personas' },
+        { value: '~50', unit: '%', label: 'de mejora en eficiencia en tickets asistidos por IA' },
+        { value: '103→19.5', unit: 'h', label: 'tiempo promedio por ticket en 2026' },
+        { value: '14', unit: 'países', label: 'atendidos por los pipelines diarios en Snowflake que opero' },
       ],
+      method: 'Cómo se midió: horas reales registradas en tickets atendidos con IA durante 2026, comparadas con las horas estimadas para el mismo trabajo sin IA.',
       items: [
         { title: 'Servidor MCP para documentación', body: 'Conectado a Confluence para automatizar la documentación de todo el equipo.' },
-        { title: 'RAG agéntico', body: 'Acelera el onboarding y automatiza la atención de incidentes en más de 100 aplicaciones.' },
+        { title: 'RAG agéntico (en desarrollo)', body: 'Acelera el onboarding y automatiza la atención de incidentes en más de 100 aplicaciones.' },
         { title: 'ETLs más rápidos en Snowflake', body: 'Optimicé procesos ETL en Python con ejecución en paralelo para cargas batch diarias.' },
         { title: 'SSO empresarial', body: 'Integré Single Sign-On con Azure Active Directory para aplicaciones corporativas.' },
       ],
@@ -192,8 +196,8 @@ const content = {
       label: 'Experiencia',
       title: 'Dónde he trabajado',
       present: 'Actual',
-      earlierTitle: 'Antes',
-      earlier: 'Boardgent, CentrumTransgenia, IBACREA, Ucamme, BePet y SEAPTO (2020 – 2022): desarrollo web en startups y agencias.',
+      earlierTitle: 'Freelance y por contrato',
+      earlier: 'Proyectos web y full-stack para clientes en Canadá, Estados Unidos, México y Colombia: Boardgent, CentrumTransgenia, IBACREA, Ucamme y BePet. Empecé con la práctica del SENA en SEAPTO, construyendo herramientas internas.',
       jobs: [
         {
           company: 'Capgemini',
@@ -223,8 +227,8 @@ const content = {
           role: 'Desarrollador de Software',
           period: ['Dic 2023', 'Abr 2024'],
           points: [
-            'Diseñé y desarrollé aplicaciones a la medida de punta a punta, desde la arquitectura hasta el despliegue.',
-            'Desarrollé funcionalidades en tiempo real con WebSockets para plataformas críticas.',
+            'Construí de punta a punta una aplicación de preguntas y respuestas en tiempo real: diseño de base de datos, infraestructura, servidor, cliente y despliegue.',
+            'Implementé sus funcionalidades en tiempo real con WebSockets en una plataforma en producción.',
           ],
         },
         {
@@ -271,7 +275,7 @@ const content = {
     contact: {
       label: 'Contacto',
       title: 'Construyamos algo útil',
-      body: 'Abierto a oportunidades y colaboraciones en ingeniería de datos, inteligencia de negocios, desarrollo backend e IA aplicada.',
+      body: 'Busco roles de Data Engineer, remotos o con reubicación, y estoy abierto a trabajo full-stack. Inglés B1+ (cursando C1), en Colombia (UTC−5).',
       copy: 'Copiar correo',
       copied: '¡Copiado!',
     },
