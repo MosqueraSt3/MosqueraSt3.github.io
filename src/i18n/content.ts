@@ -65,22 +65,25 @@ const content = {
       jobs: [
         {
           company: 'Capgemini',
-          role: 'BI Consultant · Analytics Platform',
-          period: ['Nov 2026', null],
-          points: [
-            'Support the corporate analytics platform of a large retail client: Power BI reporting, Databricks ETL, Airflow (Astronomer) orchestration, SAP HANA and an S3 data lake.',
-            'Serve business areas such as commercial, supply and finance, plus reporting apps used by senior leadership.',
-          ],
-        },
-        {
-          company: 'Capgemini',
-          role: 'Data Engineer / Software Developer (Hybrid)',
-          period: ['Apr 2024', 'Nov 2026'],
-          points: [
-            'AMS for a multinational client operating in 14 countries: Snowflake pipelines, daily batch processes and Tableau reporting at Latin American scale.',
-            'Led Generative AI adoption in AMS: 454+ hours saved and average ticket time down from 103 h to 19.5 h.',
-            'Built an MCP server over Confluence and an agentic RAG for onboarding and incident automation.',
-            'Integrated SSO with Azure Active Directory for enterprise applications.',
+          roles: [
+            {
+              role: 'BI Consultant · Analytics Platform',
+              period: ['Nov 2026', null],
+              points: [
+                'Support the corporate analytics platform of a large retail client: Power BI reporting, Databricks ETL, Airflow (Astronomer) orchestration, SAP HANA and an S3 data lake.',
+                'Serve business areas such as commercial, supply and finance, plus reporting apps used by senior leadership.',
+              ],
+            },
+            {
+              role: 'Data Engineer / Software Developer (Hybrid)',
+              period: ['Apr 2024', 'Nov 2026'],
+              points: [
+                'AMS for a multinational client operating in 14 countries: Snowflake pipelines, daily batch processes and Tableau reporting at Latin American scale.',
+                'Led Generative AI adoption in AMS: 454+ hours saved and average ticket time down from 103 h to 19.5 h.',
+                'Built an MCP server over Confluence and an agentic RAG for onboarding and incident automation.',
+                'Integrated SSO with Azure Active Directory for enterprise applications.',
+              ],
+            },
           ],
         },
         {
@@ -194,22 +197,25 @@ const content = {
       jobs: [
         {
           company: 'Capgemini',
-          role: 'Consultor BI · Plataforma Analítica',
-          period: ['Nov 2026', null],
-          points: [
-            'Soporte a la plataforma analítica corporativa de un cliente grande de retail: reportes en Power BI, ETL en Databricks, orquestación con Airflow (Astronomer), SAP HANA y un data lake en S3.',
-            'Atiendo áreas de negocio como comercial, abastecimiento y finanzas, y aplicaciones de reportes que usa la alta dirección.',
-          ],
-        },
-        {
-          company: 'Capgemini',
-          role: 'Data Engineer / Desarrollador de Software (Híbrido)',
-          period: ['Abr 2024', 'Nov 2026'],
-          points: [
-            'AMS para un cliente multinacional presente en 14 países: pipelines en Snowflake, procesos batch diarios y reportes en Tableau a escala latinoamericana.',
-            'Lideré la adopción de IA generativa en AMS: más de 454 horas ahorradas y el tiempo promedio por ticket bajó de 103 h a 19.5 h.',
-            'Construí un servidor MCP sobre Confluence y un RAG agéntico para onboarding y automatización de incidentes.',
-            'Integré SSO con Azure Active Directory en aplicaciones empresariales.',
+          roles: [
+            {
+              role: 'Consultor BI · Plataforma Analítica',
+              period: ['Nov 2026', null],
+              points: [
+                'Soporte a la plataforma analítica corporativa de un cliente grande de retail: reportes en Power BI, ETL en Databricks, orquestación con Airflow (Astronomer), SAP HANA y un data lake en S3.',
+                'Atiendo áreas de negocio como comercial, abastecimiento y finanzas, y aplicaciones de reportes que usa la alta dirección.',
+              ],
+            },
+            {
+              role: 'Data Engineer / Desarrollador de Software (Híbrido)',
+              period: ['Abr 2024', 'Nov 2026'],
+              points: [
+                'AMS para un cliente multinacional presente en 14 países: pipelines en Snowflake, procesos batch diarios y reportes en Tableau a escala latinoamericana.',
+                'Lideré la adopción de IA generativa en AMS: más de 454 horas ahorradas y el tiempo promedio por ticket bajó de 103 h a 19.5 h.',
+                'Construí un servidor MCP sobre Confluence y un RAG agéntico para onboarding y automatización de incidentes.',
+                'Integré SSO con Azure Active Directory en aplicaciones empresariales.',
+              ],
+            },
           ],
         },
         {

@@ -13,6 +13,17 @@ const otherHref = lang === 'en' ? '/es/' : '/';
 const otherLang = lang === 'en' ? 'es' : 'en';
 const sections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
 const groups = ['current', 'data', 'software', 'cloudAi'] as const;
+
+// A job is either a single role or a company with several roles (a promotion path).
+// Roles are listed newest first; the job's period spans from the oldest start to the newest end.
+const jobs = c.experience.jobs.map((j) => {
+  const roles = 'roles' in j ? j.roles : [{ role: j.role, period: j.period, points: j.points }];
+  return {
+    company: j.company,
+    roles,
+    period: [roles[roles.length - 1].period[0], roles[0].period[1]] as const,
+  };
+});
 ---
 
 <Base lang={lang} title={c.meta.title} description={c.meta.description}>
@@ -102,19 +113,38 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
       </div>
       <ol class="timeline">
         {
-          c.experience.jobs.map((j, idx) => (
+          jobs.map((j, idx) => (
             <li class:list={['job', { current: idx === 0 }]}>
               <p class="job-period mono">
                 {j.period[0]} — {j.period[1] ?? c.experience.present}
               </p>
-              <div class="job-body">
-                <h3>
-                  {j.role} <span class="job-company">@ {j.company}</span>
-                </h3>
-                <ul>
-                  {j.points.map((p) => <li>{p}</li>)}
-                </ul>
-              </div>
+              {j.roles.length === 1 ? (
+                <div class="job-body">
+                  <h3>
+                    {j.roles[0].role} <span class="job-company">@ {j.company}</span>
+                  </h3>
+                  <ul>
+                    {j.roles[0].points.map((p) => <li>{p}</li>)}
+                  </ul>
+                </div>
+              ) : (
+                <div class="job-body">
+                  <h3 class="job-company-title">{j.company}</h3>
+                  <ol class="roles">
+                    {j.roles.map((r, ri) => (
+                      <li class:list={['role', { 'role-current': idx === 0 && ri === 0 }]}>
+                        <h4>{r.role}</h4>
+                        <p class="role-period mono">
+                          {r.period[0]} — {r.period[1] ?? c.experience.present}
+                        </p>
+                        <ul>
+                          {r.points.map((p) => <li>{p}</li>)}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </li>
           ))
         }
@@ -545,6 +575,71 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
   .job-body li::marker {
     color: var(--muted);
   }
+  /* Several roles at one company: a small vertical progression */
+  .job-company-title {
+    color: var(--accent);
+  }
+  .roles {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+  }
+  .role {
+    position: relative;
+    padding: 0 0 26px 26px;
+  }
+  .role:last-child {
+    padding-bottom: 0;
+  }
+  /* connector line */
+  .role::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 14px;
+    bottom: -6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .role:last-child::before {
+    display: none;
+  }
+  /* dot */
+  .role::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    background: var(--bg);
+  }
+  .role-current::after {
+    border-color: var(--accent-2);
+    background: var(--accent-2);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 22%, transparent);
+  }
+  .role h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .role-period {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .role-current .role-period {
+    color: var(--accent-2);
+  }
+  .role ul {
+    margin-top: 10px;
+  }
+
   .earlier p:not(.job-period) {
     color: var(--muted);
     margin: 8px 0 0;
