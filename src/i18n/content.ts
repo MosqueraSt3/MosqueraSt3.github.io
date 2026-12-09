@@ -20,7 +20,7 @@ const content = {
       description:
         'Systems Engineer and software developer with 5+ years of experience. Data engineering, business intelligence and applied AI at enterprise scale. Based in Colombia.',
     },
-    nav: { about: 'About', impact: 'Impact', experience: 'Experience', stack: 'Stack', education: 'Education', contact: 'Contact' },
+    nav: { about: 'About', impact: 'Impact', experience: 'Experience', portfolio: 'Portfolio', stack: 'Stack', education: 'Education', contact: 'Contact' },
     hero: {
       kicker: 'Systems Engineer · Ibagué, Colombia',
       title: ['Software that ships.', 'Data that answers.'],
@@ -100,13 +100,26 @@ const content = {
         },
       ],
     },
+    portfolio: {
+      label: '04 / Portfolio',
+      title: 'Things I have built',
+      intro: 'Side projects and experiments in data, BI, AI and web development.',
+      status: { live: 'Live', 'in-progress': 'In progress', archived: 'Archived' },
+      links: { repo: 'Code', demo: 'Live demo', post: 'Read more' },
+      empty: {
+        title: 'Projects on the way',
+        body: "I'm building a set of public projects around data pipelines, dashboards and applied AI. They will show up here as they ship.",
+        cta: 'Follow on GitHub',
+        upcoming: ['Data pipeline', 'BI dashboard', 'AI agent'],
+      },
+    },
     stack: {
-      label: '04 / Stack',
+      label: '05 / Stack',
       title: 'Tools I work with',
       groups: { current: 'Current role', data: 'Data & BI', software: 'Software', cloudAi: 'Cloud & AI' },
     },
     education: {
-      label: '05 / Education',
+      label: '06 / Education',
       title: 'Education & certifications',
       education: [
         { title: 'Specialization in AI Applied to Data Analytics', org: 'Corporación Universitaria de Asturias', tag: 'In progress' },
@@ -121,7 +134,7 @@ const content = {
       ],
     },
     contact: {
-      label: '06 / Contact',
+      label: '07 / Contact',
       title: "Let's build something useful",
       body: 'Open to opportunities and collaborations in data engineering, business intelligence, backend development and applied AI.',
       copy: 'Copy email',
@@ -136,7 +149,7 @@ const content = {
       description:
         'Ingeniero de Sistemas y desarrollador de software con más de 5 años de experiencia. Ingeniería de datos, inteligencia de negocios e IA aplicada a escala empresarial. Colombia.',
     },
-    nav: { about: 'Perfil', impact: 'Impacto', experience: 'Experiencia', stack: 'Stack', education: 'Formación', contact: 'Contacto' },
+    nav: { about: 'Perfil', impact: 'Impacto', experience: 'Experiencia', portfolio: 'Portafolio', stack: 'Stack', education: 'Formación', contact: 'Contacto' },
     hero: {
       kicker: 'Ingeniero de Sistemas · Ibagué, Colombia',
       title: ['Software que funciona.', 'Datos que responden.'],
@@ -216,13 +229,26 @@ const content = {
         },
       ],
     },
+    portfolio: {
+      label: '04 / Portafolio',
+      title: 'Cosas que he construido',
+      intro: 'Proyectos personales y experimentos en datos, BI, IA y desarrollo web.',
+      status: { live: 'Publicado', 'in-progress': 'En desarrollo', archived: 'Archivado' },
+      links: { repo: 'Código', demo: 'Ver demo', post: 'Leer más' },
+      empty: {
+        title: 'Proyectos en camino',
+        body: 'Estoy construyendo proyectos públicos sobre pipelines de datos, dashboards e IA aplicada. Irán apareciendo aquí a medida que los publique.',
+        cta: 'Seguir en GitHub',
+        upcoming: ['Pipeline de datos', 'Dashboard BI', 'Agente de IA'],
+      },
+    },
     stack: {
-      label: '04 / Stack',
+      label: '05 / Stack',
       title: 'Herramientas con las que trabajo',
       groups: { current: 'Rol actual', data: 'Datos y BI', software: 'Software', cloudAi: 'Cloud e IA' },
     },
     education: {
-      label: '05 / Formación',
+      label: '06 / Formación',
       title: 'Formación y certificaciones',
       education: [
         { title: 'Especialización en IA Aplicada a la Analítica de Datos', org: 'Corporación Universitaria de Asturias', tag: 'En curso' },
@@ -237,7 +263,7 @@ const content = {
       ],
     },
     contact: {
-      label: '06 / Contacto',
+      label: '07 / Contacto',
       title: 'Construyamos algo útil',
       body: 'Abierto a oportunidades y colaboraciones en ingeniería de datos, inteligencia de negocios, desarrollo backend e IA aplicada.',
       copy: 'Copiar correo',

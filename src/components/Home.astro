@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroScene from './HeroScene.astro';
+import Portfolio from './Portfolio.astro';
 import { t, links, stack, type Lang } from '../i18n/content';
 
 interface Props {
@@ -10,7 +11,7 @@ const { lang } = Astro.props;
 const c = t(lang);
 const otherHref = lang === 'en' ? '/es/' : '/';
 const otherLang = lang === 'en' ? 'es' : 'en';
-const sections = ['about', 'impact', 'experience', 'stack', 'education', 'contact'] as const;
+const sections = ['about', 'impact', 'experience', 'portfolio', 'stack', 'education', 'contact'] as const;
 const groups = ['current', 'data', 'software', 'cloudAi'] as const;
 ---
 
@@ -126,6 +127,9 @@ const groups = ['current', 'data', 'software', 'cloudAi'] as const;
         </li>
       </ol>
     </section>
+
+    <!-- PORTFOLIO (projects live in src/data/projects.ts) -->
+    <Portfolio lang={lang} />
 
     <!-- STACK -->
     <section id="stack" class="section wrap">
