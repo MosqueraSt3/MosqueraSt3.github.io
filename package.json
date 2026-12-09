@@ -1,0 +1,17 @@
+{
+  "name": "mosquerast3-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}
