@@ -51,6 +51,8 @@ const content = {
       ],
       method: 'How it was measured: real hours logged on AI-assisted tickets in 2026, compared with the estimated hours for the same work without AI.',
       items: [
+        { title: '70% fewer incidents', body: 'Cut incidents by 70% through a series of continuous improvements in the applications we support.' },
+        { title: '10,000+ duplicated lines removed', body: 'Paid down technical debt with AI assistance, removing duplicated code and saving significant time and cost.' },
         { title: 'MCP server for documentation', body: 'Connected to Confluence to automate the documentation work of the whole team.' },
         { title: 'Agentic RAG (in progress)', body: 'Speeds up onboarding and automates incident handling across more than 100 applications.' },
         { title: 'Faster Snowflake ETLs', body: 'Optimized Python ETL processes with parallel execution for daily batch loads.' },
@@ -185,6 +187,8 @@ const content = {
       ],
       method: 'Cómo se midió: horas reales registradas en tickets atendidos con IA durante 2026, comparadas con las horas estimadas para el mismo trabajo sin IA.',
       items: [
+        { title: '70% menos incidentes', body: 'Reduje los incidentes en un 70% con una serie de mejoras continuas en las aplicaciones que soportamos.' },
+        { title: 'Más de 10,000 líneas duplicadas eliminadas', body: 'Pagué deuda técnica con apoyo de IA, eliminando código duplicado y logrando un ahorro importante de tiempo y costos.' },
         { title: 'Servidor MCP para documentación', body: 'Conectado a Confluence para automatizar la documentación de todo el equipo.' },
         { title: 'RAG agéntico (en desarrollo)', body: 'Acelera el onboarding y automatiza la atención de incidentes en más de 100 aplicaciones.' },
         { title: 'ETLs más rápidos en Snowflake', body: 'Optimicé procesos ETL en Python con ejecución en paralelo para cargas batch diarias.' },
