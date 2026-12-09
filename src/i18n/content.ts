@@ -20,7 +20,7 @@ const content = {
       description:
         'Systems Engineer and software developer with 5+ years of experience. Data engineering, business intelligence and applied AI at enterprise scale. Based in Colombia.',
     },
-    nav: { about: 'About', impact: 'Impact', experience: 'Experience', stack: 'Stack', education: 'Education', contact: 'Contact' },
+    nav: { about: 'About', impact: 'Impact', experience: 'Experience', portfolio: 'Portfolio', stack: 'Stack', education: 'Education', contact: 'Contact' },
     hero: {
       kicker: 'Systems Engineer · Ibagué, Colombia',
       title: ['Software that ships.', 'Data that answers.'],
@@ -65,22 +65,25 @@ const content = {
       jobs: [
         {
           company: 'Capgemini',
-          role: 'BI Consultant · Analytics Platform',
-          period: ['Nov 2026', null],
-          points: [
-            'Support the corporate analytics platform of a large retail client: Power BI reporting, Databricks ETL, Airflow (Astronomer) orchestration, SAP HANA and an S3 data lake.',
-            'Serve business areas such as commercial, supply and finance, plus reporting apps used by senior leadership.',
-          ],
-        },
-        {
-          company: 'Capgemini',
-          role: 'Data Engineer / Software Developer (Hybrid)',
-          period: ['Apr 2024', 'Nov 2026'],
-          points: [
-            'AMS for a multinational client operating in 14 countries: Snowflake pipelines, daily batch processes and Tableau reporting at Latin American scale.',
-            'Led Generative AI adoption in AMS: 454+ hours saved and average ticket time down from 103 h to 19.5 h.',
-            'Built an MCP server over Confluence and an agentic RAG for onboarding and incident automation.',
-            'Integrated SSO with Azure Active Directory for enterprise applications.',
+          roles: [
+            {
+              role: 'BI Consultant · Analytics Platform',
+              period: ['Nov 2026', null],
+              points: [
+                'Support the corporate analytics platform of a large retail client: Power BI reporting, Databricks ETL, Airflow (Astronomer) orchestration, SAP HANA and an S3 data lake.',
+                'Serve business areas such as commercial, supply and finance, plus reporting apps used by senior leadership.',
+              ],
+            },
+            {
+              role: 'Data Engineer / Software Developer (Hybrid)',
+              period: ['Apr 2024', 'Nov 2026'],
+              points: [
+                'AMS for a multinational client operating in 14 countries: Snowflake pipelines, daily batch processes and Tableau reporting at Latin American scale.',
+                'Led Generative AI adoption in AMS: 454+ hours saved and average ticket time down from 103 h to 19.5 h.',
+                'Built an MCP server over Confluence and an agentic RAG for onboarding and incident automation.',
+                'Integrated SSO with Azure Active Directory for enterprise applications.',
+              ],
+            },
           ],
         },
         {
@@ -100,13 +103,26 @@ const content = {
         },
       ],
     },
+    portfolio: {
+      label: '04 / Portfolio',
+      title: 'Things I have built',
+      intro: 'Side projects and experiments in data, BI, AI and web development.',
+      status: { live: 'Live', 'in-progress': 'In progress', archived: 'Archived' },
+      links: { repo: 'Code', demo: 'Live demo', post: 'Read more' },
+      empty: {
+        title: 'Projects on the way',
+        body: "I'm building a set of public projects around data pipelines, dashboards and applied AI. They will show up here as they ship.",
+        cta: 'Follow on GitHub',
+        upcoming: ['Data pipeline', 'BI dashboard', 'AI agent'],
+      },
+    },
     stack: {
-      label: '04 / Stack',
+      label: '05 / Stack',
       title: 'Tools I work with',
       groups: { current: 'Current role', data: 'Data & BI', software: 'Software', cloudAi: 'Cloud & AI' },
     },
     education: {
-      label: '05 / Education',
+      label: '06 / Education',
       title: 'Education & certifications',
       education: [
         { title: 'Specialization in AI Applied to Data Analytics', org: 'Corporación Universitaria de Asturias', tag: 'In progress' },
@@ -121,7 +137,7 @@ const content = {
       ],
     },
     contact: {
-      label: '06 / Contact',
+      label: '07 / Contact',
       title: "Let's build something useful",
       body: 'Open to opportunities and collaborations in data engineering, business intelligence, backend development and applied AI.',
       copy: 'Copy email',
@@ -136,7 +152,7 @@ const content = {
       description:
         'Ingeniero de Sistemas y desarrollador de software con más de 5 años de experiencia. Ingeniería de datos, inteligencia de negocios e IA aplicada a escala empresarial. Colombia.',
     },
-    nav: { about: 'Perfil', impact: 'Impacto', experience: 'Experiencia', stack: 'Stack', education: 'Formación', contact: 'Contacto' },
+    nav: { about: 'Perfil', impact: 'Impacto', experience: 'Experiencia', portfolio: 'Portafolio', stack: 'Stack', education: 'Formación', contact: 'Contacto' },
     hero: {
       kicker: 'Ingeniero de Sistemas · Ibagué, Colombia',
       title: ['Software que funciona.', 'Datos que responden.'],
@@ -181,22 +197,25 @@ const content = {
       jobs: [
         {
           company: 'Capgemini',
-          role: 'Consultor BI · Plataforma Analítica',
-          period: ['Nov 2026', null],
-          points: [
-            'Soporte a la plataforma analítica corporativa de un cliente grande de retail: reportes en Power BI, ETL en Databricks, orquestación con Airflow (Astronomer), SAP HANA y un data lake en S3.',
-            'Atiendo áreas de negocio como comercial, abastecimiento y finanzas, y aplicaciones de reportes que usa la alta dirección.',
-          ],
-        },
-        {
-          company: 'Capgemini',
-          role: 'Data Engineer / Desarrollador de Software (Híbrido)',
-          period: ['Abr 2024', 'Nov 2026'],
-          points: [
-            'AMS para un cliente multinacional presente en 14 países: pipelines en Snowflake, procesos batch diarios y reportes en Tableau a escala latinoamericana.',
-            'Lideré la adopción de IA generativa en AMS: más de 454 horas ahorradas y el tiempo promedio por ticket bajó de 103 h a 19.5 h.',
-            'Construí un servidor MCP sobre Confluence y un RAG agéntico para onboarding y automatización de incidentes.',
-            'Integré SSO con Azure Active Directory en aplicaciones empresariales.',
+          roles: [
+            {
+              role: 'Consultor BI · Plataforma Analítica',
+              period: ['Nov 2026', null],
+              points: [
+                'Soporte a la plataforma analítica corporativa de un cliente grande de retail: reportes en Power BI, ETL en Databricks, orquestación con Airflow (Astronomer), SAP HANA y un data lake en S3.',
+                'Atiendo áreas de negocio como comercial, abastecimiento y finanzas, y aplicaciones de reportes que usa la alta dirección.',
+              ],
+            },
+            {
+              role: 'Data Engineer / Desarrollador de Software (Híbrido)',
+              period: ['Abr 2024', 'Nov 2026'],
+              points: [
+                'AMS para un cliente multinacional presente en 14 países: pipelines en Snowflake, procesos batch diarios y reportes en Tableau a escala latinoamericana.',
+                'Lideré la adopción de IA generativa en AMS: más de 454 horas ahorradas y el tiempo promedio por ticket bajó de 103 h a 19.5 h.',
+                'Construí un servidor MCP sobre Confluence y un RAG agéntico para onboarding y automatización de incidentes.',
+                'Integré SSO con Azure Active Directory en aplicaciones empresariales.',
+              ],
+            },
           ],
         },
         {
@@ -216,13 +235,26 @@ const content = {
         },
       ],
     },
+    portfolio: {
+      label: '04 / Portafolio',
+      title: 'Cosas que he construido',
+      intro: 'Proyectos personales y experimentos en datos, BI, IA y desarrollo web.',
+      status: { live: 'Publicado', 'in-progress': 'En desarrollo', archived: 'Archivado' },
+      links: { repo: 'Código', demo: 'Ver demo', post: 'Leer más' },
+      empty: {
+        title: 'Proyectos en camino',
+        body: 'Estoy construyendo proyectos públicos sobre pipelines de datos, dashboards e IA aplicada. Irán apareciendo aquí a medida que los publique.',
+        cta: 'Seguir en GitHub',
+        upcoming: ['Pipeline de datos', 'Dashboard BI', 'Agente de IA'],
+      },
+    },
     stack: {
-      label: '04 / Stack',
+      label: '05 / Stack',
       title: 'Herramientas con las que trabajo',
       groups: { current: 'Rol actual', data: 'Datos y BI', software: 'Software', cloudAi: 'Cloud e IA' },
     },
     education: {
-      label: '05 / Formación',
+      label: '06 / Formación',
       title: 'Formación y certificaciones',
       education: [
         { title: 'Especialización en IA Aplicada a la Analítica de Datos', org: 'Corporación Universitaria de Asturias', tag: 'En curso' },
@@ -237,7 +269,7 @@ const content = {
       ],
     },
     contact: {
-      label: '06 / Contacto',
+      label: '07 / Contacto',
       title: 'Construyamos algo útil',
       body: 'Abierto a oportunidades y colaboraciones en ingeniería de datos, inteligencia de negocios, desarrollo backend e IA aplicada.',
       copy: 'Copiar correo',

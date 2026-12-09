@@ -1,0 +1,63 @@
+/**
+ * Portfolio projects shown in the "Portfolio" section (EN at /, ES at /es/).
+ *
+ * To add a project, append an object to `projects` (newest first is fine; the list is
+ * sorted by `year` and then by order of appearance). Every text field has an English
+ * and a Spanish version. See CLAUDE.md → "Adding a portfolio project", or run the
+ * `/add-project` skill in Claude Code.
+ *
+ * While the list is empty, the section shows a "projects coming soon" placeholder.
+ */
+
+export type ProjectStatus = 'live' | 'in-progress' | 'archived';
+
+export interface Project {
+  /** Unique, kebab-case. Used as the card's anchor id: /#project-<slug> */
+  slug: string;
+  title: { en: string; es: string };
+  /** One or two sentences: the problem and what the project does. */
+  summary: { en: string; es: string };
+  /** Optional measurable result, e.g. "Cut report time from 2 h to 5 min". */
+  impact?: { en: string; es: string };
+  /** Main technologies, 3–6 items. */
+  tags: string[];
+  /** Year the project was built or last updated. */
+  year: number;
+  status: ProjectStatus;
+  links?: {
+    repo?: string;
+    demo?: string;
+    /** Article, video or case study. */
+    post?: string;
+  };
+  /** Optional image in /public, e.g. "/projects/my-project.png" (16:9 works best). */
+  image?: string;
+  /** Show the card wider and first. Use for one or two projects at most. */
+  featured?: boolean;
+}
+
+export const projects: Project[] = [
+  // Add projects here. Example (copy, uncomment and edit):
+  // {
+  //   slug: 'sales-dashboard',
+  //   title: { en: 'Retail sales dashboard', es: 'Dashboard de ventas retail' },
+  //   summary: {
+  //     en: 'Power BI dashboard fed by a Databricks pipeline that consolidates daily sales.',
+  //     es: 'Dashboard en Power BI alimentado por un pipeline en Databricks que consolida las ventas diarias.',
+  //   },
+  //   impact: { en: 'Report ready at 7 a.m. instead of noon.', es: 'Reporte listo a las 7 a. m. en vez del mediodía.' },
+  //   tags: ['Power BI', 'Databricks', 'Python', 'SQL'],
+  //   year: 2026,
+  //   status: 'live',
+  //   links: { repo: 'https://github.com/MosqueraSt3/sales-dashboard', demo: 'https://example.com' },
+  //   image: '/projects/sales-dashboard.png',
+  //   featured: true,
+  // },
+];
+
+export function sortedProjects(list: Project[] = projects): Project[] {
+  return list
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => Number(!!b.p.featured) - Number(!!a.p.featured) || b.p.year - a.p.year || a.i - b.i)
+    .map(({ p }) => p);
+}

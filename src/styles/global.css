@@ -4,8 +4,10 @@
   --line: #1e2732;
   --text: #e7ebf0;
   --muted: #8a96a6;
-  --accent: #f5b544;
-  --accent-2: #6ee7c8;
+  /* Theme colors. To try another palette, swap these two lines.
+     Previous (amber):  --accent: #f5b544;  --accent-2: #6ee7c8; */
+  --accent: #4ade80;
+  --accent-2: #38bdf8;
   --radius: 14px;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-display: 'Space Grotesk', var(--font-sans);

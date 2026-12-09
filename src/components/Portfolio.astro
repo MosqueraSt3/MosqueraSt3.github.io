@@ -1,0 +1,330 @@
+---
+import { t, links, type Lang } from '../i18n/content';
+import { sortedProjects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = t(lang).portfolio;
+const list = sortedProjects();
+const linkOrder = ['demo', 'repo', 'post'] as const;
+---
+
+<section id="portfolio" class="section wrap">
+  <div class="section-head">
+    <p class="label mono">{c.label}</p>
+    <h2>{c.title}</h2>
+    <p class="intro">{c.intro}</p>
+  </div>
+
+  {
+    list.length > 0 ? (
+      <div class="grid">
+        {list.map((p) => (
+          <article id={`project-${p.slug}`} class:list={['project', { featured: p.featured, 'has-image': p.image }]}>
+            {p.image && (
+              <div class="thumb">
+                <img src={p.image} alt="" loading="lazy" decoding="async" />
+              </div>
+            )}
+            <div class="body">
+              <p class="meta mono">
+                <span class:list={['status', p.status]}>{c.status[p.status]}</span>
+                <span>{p.year}</span>
+              </p>
+              <h3>{p.title[lang]}</h3>
+              <p class="summary">{p.summary[lang]}</p>
+              {p.impact && <p class="impact">↗ {p.impact[lang]}</p>}
+              <ul class="tags mono">
+                {p.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+              {p.links && (
+                <div class="links">
+                  {linkOrder
+                    .filter((k) => p.links?.[k])
+                    .map((k) => (
+                      <a href={p.links![k]} target="_blank" rel="noopener" class:list={['plink', { primary: k === 'demo' }]}>
+                        {c.links[k]} ↗
+                      </a>
+                    ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <div class="empty-copy">
+          <p class="empty-title">{c.empty.title}</p>
+          <p class="empty-body">{c.empty.body}</p>
+          <a class="plink primary" href={links.github} target="_blank" rel="noopener">
+            {c.empty.cta} ↗
+          </a>
+        </div>
+        <ul class="slots" aria-hidden="true">
+          {c.empty.upcoming.map((name, i) => (
+            <li style={`--i:${i}`}>
+              <span class="slot-index mono">{String(i + 1).padStart(2, '0')}</span>
+              <span class="slot-name">{name}</span>
+              <span class="slot-bar" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .wrap {
+    width: min(var(--max), 100% - 48px);
+    margin-inline: auto;
+  }
+  .mono {
+    font-family: var(--font-mono);
+  }
+  .section {
+    padding: 88px 0;
+    border-top: 1px solid var(--line);
+  }
+  .section-head {
+    margin-bottom: 44px;
+  }
+  .label {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+  }
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(30px, 4.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.08;
+    max-width: 760px;
+  }
+  .intro {
+    color: var(--muted);
+    margin: 16px 0 0;
+    max-width: 640px;
+  }
+
+  /* Project cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .project {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+    transform: translateY(-2px);
+  }
+  .project.featured {
+    grid-column: 1 / -1;
+  }
+  .project.featured.has-image {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .thumb {
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .featured .thumb {
+    aspect-ratio: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .status {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .status.live {
+    color: var(--accent);
+  }
+  .status.in-progress {
+    color: var(--accent-2);
+  }
+  h3 {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .summary {
+    margin: 0;
+    color: #c4ccd6;
+    font-size: 15.5px;
+  }
+  .impact {
+    margin: 0;
+    color: var(--accent);
+    font-size: 14.5px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .plink {
+    display: inline-flex;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .plink:hover {
+    border-color: var(--muted);
+  }
+  .plink.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  /* Empty state */
+  .empty {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--line));
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg-2) 70%, transparent);
+  }
+  .empty-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    margin: 0;
+  }
+  .empty-body {
+    color: var(--muted);
+    margin: 10px 0 24px;
+  }
+  .slots {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .slots li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+  .slot-index {
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .slot-name {
+    font-size: 15px;
+  }
+  .slot-bar {
+    grid-column: 1 / -1;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)) no-repeat;
+    background-size: 30% 100%;
+    background-color: var(--line);
+    animation: build 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+  }
+  @keyframes build {
+    0% {
+      background-size: 8% 100%;
+    }
+    60%,
+    100% {
+      background-size: 72% 100%;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .grid,
+    .empty,
+    .project.featured.has-image {
+      grid-template-columns: 1fr;
+    }
+    .featured .thumb {
+      aspect-ratio: 16 / 9;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .empty {
+      padding: 24px;
+    }
+  }
+  @media (max-width: 640px) {
+    .section {
+      padding: 64px 0;
+    }
+  }
+</style>
