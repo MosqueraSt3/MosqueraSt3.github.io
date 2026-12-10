@@ -37,6 +37,23 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'lumen',
+    title: {
+      en: 'Lumen: market intelligence for a beauty studio',
+      es: 'Lumen: inteligencia de mercado para un estudio de belleza',
+    },
+    summary: {
+      en: 'Data platform that turns bookings, competitors and public data into campaign and retention decisions for a lash studio, with privacy by design.',
+      es: 'Plataforma de datos que convierte reservas, competencia y datos públicos en decisiones de campañas y retención para un estudio de pestañas, con privacidad desde el diseño.',
+    },
+    tags: ['Python', 'dbt', 'DuckDB', 'Airflow', 'Streamlit'],
+    year: 2026,
+    status: 'in-progress',
+    links: { repo: 'https://github.com/MosqueraSt3/lumen-beauty-intelligence' },
+    image: '/projects/lumen.jpg',
+    featured: true,
+  },
   // Add projects here. Example (copy, uncomment and edit):
   // {
   //   slug: 'sales-dashboard',
