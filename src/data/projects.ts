@@ -50,7 +50,10 @@ export const projects: Project[] = [
     tags: ['Python', 'dbt', 'DuckDB', 'Airflow', 'Streamlit'],
     year: 2026,
     status: 'in-progress',
-    links: { repo: 'https://github.com/MosqueraSt3/lumen-beauty-intelligence' },
+    links: {
+      repo: 'https://github.com/MosqueraSt3/lumen-beauty-intelligence',
+      demo: 'https://lumen-beauty-intelligence.streamlit.app',
+    },
     image: '/projects/lumen.jpg',
     featured: true,
   },
