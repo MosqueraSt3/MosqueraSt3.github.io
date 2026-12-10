@@ -57,6 +57,24 @@ export const projects: Project[] = [
     image: '/projects/lumen.jpg',
     featured: true,
   },
+  {
+    slug: 'studio-booking-app',
+    title: {
+      en: 'Booking and management app for a beauty studio',
+      es: 'App de reservas y gestión para un estudio de belleza',
+    },
+    summary: {
+      en: 'Full-stack app a lash and brow studio uses every day: agenda, clients with retouch cycles, fortnightly finances and a consent-aware satisfaction survey. It is the data source of Lumen.',
+      es: 'App full-stack que un estudio de pestañas y cejas usa a diario: agenda, clientas con ciclo de retoque, finanzas quincenales y una encuesta de satisfacción con autorización de datos. Es la fuente de datos de Lumen.',
+    },
+    tags: ['TypeScript', 'NestJS', 'Next.js', 'Prisma', 'PostgreSQL'],
+    year: 2026,
+    status: 'live',
+    links: {
+      repo: 'https://github.com/MosqueraSt3/studio-booking-app',
+    },
+    image: '/projects/studio-booking-app.jpg',
+  },
   // Add projects here. Example (copy, uncomment and edit):
   // {
   //   slug: 'sales-dashboard',
