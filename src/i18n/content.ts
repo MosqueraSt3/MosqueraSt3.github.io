@@ -10,8 +10,8 @@ export const links = {
 
 export const stack = {
   current: ['Power BI', 'Databricks', 'Apache Airflow', 'SAP HANA', 'AWS S3'],
-  data: ['Python', 'SQL', 'Snowflake', 'Tableau', 'PostgreSQL', 'MySQL', 'MongoDB'],
-  software: ['TypeScript', 'JavaScript', 'Node.js', 'Express', 'React', 'Vue', 'Angular', 'WebSockets'],
+  data: ['Python', 'SQL', 'Snowflake', 'dbt', 'DuckDB', 'Tableau', 'Streamlit', 'PostgreSQL', 'MySQL', 'MongoDB'],
+  software: ['TypeScript', 'JavaScript', 'Node.js', 'NestJS', 'Express', 'React', 'Next.js', 'Vue', 'Angular', 'Prisma', 'WebSockets'],
   cloudAi: ['AWS', 'Azure AD / SSO', 'Docker', 'Git', 'MCP', 'RAG', 'LLM agents'],
 };
 
