@@ -44,8 +44,8 @@ export const projects: Project[] = [
       es: 'Lumen: inteligencia de mercado para un estudio de belleza',
     },
     summary: {
-      en: 'Data platform that turns bookings, competitors and public data into campaign and retention decisions for a lash studio, with privacy by design.',
-      es: 'Plataforma de datos que convierte reservas, competencia y datos públicos en decisiones de campañas y retención para un estudio de pestañas, con privacidad desde el diseño.',
+      en: 'Data platform for a lash studio: bookings, competitors, Google, Instagram and website visits, refreshed nightly by Airflow, turned into campaign and retention decisions. Privacy by design.',
+      es: 'Plataforma de datos para un estudio de pestañas: reservas, competencia, Google, Instagram y visitas a la web, actualizados cada noche con Airflow, para decidir campañas y retención. Privacidad desde el diseño.',
     },
     tags: ['Python', 'dbt', 'DuckDB', 'Airflow', 'Streamlit'],
     year: 2026,
@@ -64,8 +64,8 @@ export const projects: Project[] = [
       es: 'App de reservas y gestión para un estudio de belleza',
     },
     summary: {
-      en: 'Full-stack app a lash and brow studio uses every day: agenda, clients with retouch cycles, fortnightly finances and a consent-aware satisfaction survey. It is the data source of Lumen.',
-      es: 'App full-stack que un estudio de pestañas y cejas usa a diario: agenda, clientas con ciclo de retoque, finanzas quincenales y una encuesta de satisfacción con autorización de datos. Es la fuente de datos de Lumen.',
+      en: 'Full-stack app a lash and brow studio runs on: agenda, clients with retouch cycles, finances and balance, consent-aware surveys. In production with encrypted backups and an audit log; it feeds Lumen and the website.',
+      es: 'App full-stack con la que opera un estudio de pestañas y cejas: agenda, clientas con ciclo de retoque, finanzas y balance, encuestas con autorización. En producción con copias cifradas y auditoría; alimenta a Lumen y la web.',
     },
     tags: ['TypeScript', 'NestJS', 'Next.js', 'Prisma', 'PostgreSQL'],
     year: 2026,
@@ -74,6 +74,24 @@ export const projects: Project[] = [
       repo: 'https://github.com/MosqueraSt3/studio-booking-app',
     },
     image: '/projects/studio-booking-app.jpg',
+  },
+  {
+    slug: 'studio-website',
+    title: {
+      en: 'Website for a beauty studio',
+      es: 'Página web para un estudio de belleza',
+    },
+    summary: {
+      en: 'Fast website for a lash and brow studio in Ibagué. Services and prices come from the booking app at build time, and visits are measured without cookies.',
+      es: 'Página web rápida para un estudio de pestañas y cejas en Ibagué. Los servicios y precios salen de la app de reservas al publicarse, y las visitas se miden sin cookies.',
+    },
+    tags: ['Astro', 'Tailwind CSS', 'Cloudflare Pages', 'GitHub Actions', 'Umami'],
+    year: 2026,
+    status: 'live',
+    links: {
+      demo: 'https://nataliavasquez.com',
+    },
+    image: '/projects/studio-website.jpg',
   },
   // Add projects here. Example (copy, uncomment and edit):
   // {
