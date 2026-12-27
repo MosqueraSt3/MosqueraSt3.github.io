@@ -29,8 +29,7 @@ const content = {
       lead:
         "I'm Steven Mosquera, a Data Engineer with 5+ years of experience. I build and run data pipelines and BI for multinational clients across Latin America, and I still ship full-stack code, working hand in hand with AI to deliver faster.",
       ctaPrimary: 'Get in touch',
-      ctaSecondary: 'CV · Data Engineer',
-      cvAlt: 'or the Software Developer CV',
+      cvLabel: 'Download CV:',
       status: 'Now: BI Consultant at Capgemini',
       facts: ['Remote or relocation', 'English B1+ · C1 in progress', 'UTC−5'],
     },
@@ -167,8 +166,7 @@ const content = {
       lead:
         'Soy Steven Mosquera, Data Engineer con más de 5 años de experiencia. Construyo y opero pipelines de datos y BI para clientes multinacionales en Latinoamérica, y sigo desarrollando full-stack de la mano de la IA para entregar más rápido.',
       ctaPrimary: 'Contáctame',
-      ctaSecondary: 'CV · Data Engineer',
-      cvAlt: 'o el CV de Software Developer',
+      cvLabel: 'Descargar CV:',
       status: 'Ahora: Consultor BI en Capgemini',
       facts: ['Remoto o reubicación', 'Inglés B1+ · cursando C1', 'UTC−5'],
     },

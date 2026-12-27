@@ -44,6 +44,7 @@ const jobs = c.experience.jobs.map((j) => {
         <span class="mono">{otherLang.toUpperCase()}</span>
         <span class="lang-full">{c.switchLabel}</span>
       </a>
+      <a class="btn btn-primary nav-cta" href="#contact">{c.hero.ctaPrimary}</a>
     </div>
   </header>
 
@@ -60,8 +61,9 @@ const jobs = c.experience.jobs.map((j) => {
       <p class="lead">{c.hero.lead}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact">{c.hero.ctaPrimary}</a>
-        <a class="btn btn-ghost" href={links.cvData} download>{c.hero.ctaSecondary} ↓</a>
-        <a class="cv-alt" href={links.cvDev} download>{c.hero.cvAlt} ↓</a>
+        <p class="cv-alt">
+          {c.hero.cvLabel} <a href={links.cvData} download>Data Engineer ↓</a> · <a href={links.cvDev} download>Software Developer ↓</a>
+        </p>
       </div>
       <div class="hero-meta">
         <p class="status mono"><span class="dot" aria-hidden="true"></span>{c.hero.status}</p>
@@ -371,7 +373,7 @@ const jobs = c.experience.jobs.map((j) => {
   }
   .kicker,
   .label {
-    color: var(--accent);
+    color: var(--muted);
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -392,8 +394,9 @@ const jobs = c.experience.jobs.map((j) => {
   h1 span {
     display: block;
   }
+  /* Green is kept for what you can act on (buttons) and the impact figures */
   .accent {
-    color: var(--accent);
+    color: var(--muted);
   }
   .lead {
     max-width: 680px;
@@ -411,12 +414,21 @@ const jobs = c.experience.jobs.map((j) => {
     align-items: center;
   }
   .cv-alt {
+    margin: 0;
     font-size: 14px;
+    color: var(--muted);
+  }
+  .cv-alt a {
+    white-space: nowrap;
     color: var(--muted);
     text-underline-offset: 3px;
   }
-  .cv-alt:hover {
+  .cv-alt a:hover {
     color: var(--text);
+  }
+  .nav-cta {
+    padding: 8px 16px;
+    font-size: 14px;
   }
   .cv-note {
     margin: 12px 0 0;
@@ -589,7 +601,7 @@ const jobs = c.experience.jobs.map((j) => {
     font-size: 15px;
   }
   .note {
-    color: var(--accent);
+    color: var(--muted);
     font-size: 14px;
     margin: 24px 0 0;
   }
@@ -619,7 +631,7 @@ const jobs = c.experience.jobs.map((j) => {
     color: var(--accent-2);
   }
   .job-company {
-    color: var(--accent);
+    color: var(--text);
   }
   .job-body ul {
     margin: 12px 0 0;
@@ -635,7 +647,7 @@ const jobs = c.experience.jobs.map((j) => {
   }
   /* Several roles at one company: a small vertical progression */
   .job-company-title {
-    color: var(--accent);
+    color: var(--text);
   }
   .roles {
     list-style: none;
