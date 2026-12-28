@@ -115,6 +115,7 @@ const content = {
       intro: 'Side projects and experiments in data, BI, AI and web development.',
       status: { live: 'Live', 'in-progress': 'In progress', archived: 'Archived' },
       links: { repo: 'Code', demo: 'Live demo', post: 'Read more' },
+      videoLabel: 'Walkthrough of the app with fictional data',
       empty: {
         title: 'Projects on the way',
         body: "I'm building a set of public projects around data pipelines, dashboards and applied AI. They will show up here as they ship.",
@@ -252,6 +253,7 @@ const content = {
       intro: 'Proyectos personales y experimentos en datos, BI, IA y desarrollo web.',
       status: { live: 'Publicado', 'in-progress': 'En desarrollo', archived: 'Archivado' },
       links: { repo: 'Código', demo: 'Ver demo', post: 'Leer más' },
+      videoLabel: 'Recorrido por la app con datos ficticios',
       empty: {
         title: 'Proyectos en camino',
         body: 'Estoy construyendo proyectos públicos sobre pipelines de datos, dashboards e IA aplicada. Irán apareciendo aquí a medida que los publique.',
