@@ -32,6 +32,8 @@ export interface Project {
   };
   /** Optional image in /public, e.g. "/projects/my-project.png" (16:9 works best). */
   image?: string;
+  /** Optional walkthrough video in /public, played in the card with `image` as its cover. */
+  video?: string;
   /** Show the card wider and first. Use for one or two projects at most. */
   featured?: boolean;
 }
@@ -74,6 +76,7 @@ export const projects: Project[] = [
       repo: 'https://github.com/MosqueraSt3/studio-booking-app',
     },
     image: '/projects/studio-booking-app.jpg',
+    video: '/projects/studio-booking-app.mp4',
   },
   {
     slug: 'studio-website',
