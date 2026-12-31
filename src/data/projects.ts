@@ -96,6 +96,25 @@ export const projects: Project[] = [
     },
     image: '/projects/studio-website.jpg',
   },
+  {
+    slug: 'studio-video-pipeline',
+    title: {
+      en: 'Automatic video editing for a beauty studio',
+      es: 'Edición automática de videos para un estudio de belleza',
+    },
+    summary: {
+      en: 'The artist only records. The pipeline transcribes with Whisper, keeps the last good take, adds word-by-word brand captions, animated scenes and music, and exports vertical videos for Instagram and TikTok. It also makes fully AI-narrated videos with Remotion.',
+      es: 'La artista solo graba. El sistema transcribe con Whisper, se queda con la última toma buena, pone subtítulos palabra por palabra con la marca, escenas animadas y música, y exporta videos verticales para Instagram y TikTok. También hace videos 100 % con IA usando Remotion.',
+    },
+    tags: ['Python', 'Whisper', 'ffmpeg', 'Remotion', 'Playwright'],
+    year: 2026,
+    status: 'live',
+    links: {
+      repo: 'https://github.com/MosqueraSt3/studio-video-pipeline',
+    },
+    image: '/projects/studio-video-pipeline.jpg',
+    video: '/projects/studio-video-pipeline.mp4',
+  },
   // Add projects here. Example (copy, uncomment and edit):
   // {
   //   slug: 'sales-dashboard',
